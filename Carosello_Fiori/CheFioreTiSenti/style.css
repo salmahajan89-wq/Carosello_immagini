@@ -1,0 +1,232 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: #1e3a35;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+}
+
+.page {
+    padding: 2rem 1rem;
+    max-width: 700px;
+    margin: 0 auto;
+    color: whitesmoke;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 2rem;
+    background-color: #1c4f45;
+    border-radius: 20px;
+}
+.intro h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: rgb(19, 9, 11);
+    -webkit-text-stroke: 1px rgb(217, 197, 201);
+    text-shadow:
+        0 0 20px rgb(72, 48, 54),
+        0 0 20px rgba(219, 236, 238, 0.3);
+    
+    
+}
+.intro p {
+    font-family: 'Raleway', sans-serif;
+    font-size: 18px;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    color: rgba(243, 241, 247, 0.75);
+    line-height: 2;
+    font-style: italic;
+}
+
+/* --- carosello --- */
+.wrapper {
+    background: #2d5a52;
+    border-radius: 18px;
+    padding: 28px 0 24px;
+    overflow: hidden;
+    user-select: none;
+}
+
+.stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 340px;
+    position: relative;
+}
+
+.card {
+    position: absolute;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(.4,0,.2,1),
+                opacity 0.4s, width 0.4s, height 0.4s, box-shadow 0.4s;
+}
+.card img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+}
+.card-label {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    padding: 10px 8px 22px;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.65), transparent);
+    color: #fff;
+    text-align: center;
+    font-style: italic;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    pointer-events: none;
+}
+
+.card.center {
+    width: 180px; height: 240px;
+    transform: translateX(0) scale(1);
+    opacity: 1;
+    z-index: 3;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+}
+.card.left {
+    width: 130px; height: 174px;
+    transform: translateX(-168px);
+    opacity: 0.65;
+    z-index: 2;
+}
+.card.right {
+    width: 130px; height: 174px;
+    transform: translateX(168px);
+    opacity: 0.65;
+    z-index: 2;
+}
+.card.far-left {
+    width: 100px; height: 134px;
+    transform: translateX(-280px);
+    opacity: 0;
+    z-index: 1;
+}
+.card.far-right {
+    width: 100px; height: 134px;
+    transform: translateX(280px);
+    opacity: 0;
+    z-index: 1;
+}
+.card.hidden {
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+    transform: translateX(0) scale(0.5);
+}
+
+/* --- navigazione --- */
+.nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+.nav button {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    border-radius: 50%;
+    width: 38px; height: 38px;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+}
+.nav button:hover { background: rgba(255,255,255,0.28); }
+
+.dots { display: flex; gap: 6px; }
+.dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.35);
+    transition: background 0.3s, transform 0.3s;
+    cursor: pointer;
+    
+}
+.dot.active {
+    background: #fff;
+    transform: scale(1.3);
+}
+
+/* --- overlay risultato --- */
+.overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+.overlay.active { display: flex; }
+
+.result-card {
+    background: #fff;
+    border-radius: 16px;
+    max-width: 420px;
+    width: 100%;
+    padding: 2rem 1.75rem;
+    position: relative;
+}
+.close-btn {
+    position: absolute;
+    top: 12px; right: 14px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    color: #888;
+}
+.flower-thumb {
+    width: 72px; height: 96px;
+    border-radius: 8px;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 1rem;
+}
+.flower-name {
+    text-align: center;
+    font-size: 13px;
+    color: #888;
+    font-style: italic;
+    margin-bottom: .25rem;
+}
+.result-card h3 {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 500;
+    color: #1e3a35;
+    margin-bottom: 1rem;
+}
+.result-card p {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.8;
+}
+.tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 1rem;
+    justify-content: center;
+}
+.tag {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: #f0f0f0;
+    color: #555;
+}
